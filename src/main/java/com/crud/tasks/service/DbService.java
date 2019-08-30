@@ -1,6 +1,5 @@
 package com.crud.tasks.service;
 
-import com.crud.tasks.controller.TaskNotFoundException;
 import com.crud.tasks.domain.Task;
 import com.crud.tasks.repository.TaskRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,8 +17,8 @@ public class DbService {
         return repository.findAll();
     }
 
-    public Task getTaskById(final Long taskId) {
-        return repository.findById(taskId).orElseThrow(() -> new TaskNotFoundException("Could not find task with ID: " + taskId.toString()));
+    public Optional<Task> getTask(final Long taskId) {
+        return repository.findById(taskId);
     }
 
     public Task saveTask(final Task task) {
