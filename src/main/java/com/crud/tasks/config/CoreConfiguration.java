@@ -28,8 +28,7 @@ public class CoreConfiguration implements WebMvcConfigurer {
                 .paths(PathSelectors.any())
                 .build();
     }
-
-
+    @Override
     public void addResourceHandlers(final ResourceHandlerRegistry registry) {
         // Required by Swagger UI configuration
         registry.addResourceHandler("/lib/**").addResourceLocations("/lib/").setCachePeriod(0);
@@ -38,4 +37,5 @@ public class CoreConfiguration implements WebMvcConfigurer {
         registry.addResourceHandler("swagger-ui.html").addResourceLocations("classpath:/META-INF/resources/");
         registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
     }
+
 }
