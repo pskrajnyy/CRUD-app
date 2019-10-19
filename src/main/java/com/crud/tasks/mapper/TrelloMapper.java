@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class TrelloMapper {
+
     public List<TrelloBoard> mapToBoards(final List<TrelloBoardDto> trelloBoardsDto) {
         return trelloBoardsDto.stream()
                 .map(trelloBoardDto -> new TrelloBoard(trelloBoardDto.getId(), trelloBoardDto.getName(), mapToLists(trelloBoardDto.getLists())))
@@ -36,7 +37,7 @@ public class TrelloMapper {
     }
 
     public List<TrelloListDto> mapToListsDto(final List<TrelloList> trelloLists) {
-        if (trelloLists == null){
+        if (trelloLists == null) {
             return null;
         }
 
@@ -50,7 +51,7 @@ public class TrelloMapper {
                 trelloCard.getPos(), trelloCard.getListId());
     }
 
-    public TrelloCard mapToCard(final TrelloCardDto trelloCardDto){
+    public TrelloCard mapToCard(final TrelloCardDto trelloCardDto) {
         return new TrelloCard(trelloCardDto.getName(), trelloCardDto.getDescription(),
                 trelloCardDto.getPos(), trelloCardDto.getListId());
     }
