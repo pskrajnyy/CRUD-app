@@ -45,5 +45,7 @@ dependencies {
 
 	implementation 'org.springframework.boot:spring-boot-starter-mail:2.1.8.RELEASE'
 
+	compile('com.google.code.gson:gson:2.8.2')
+
 	//compile group: 'org.springframework.boot', name: 'spring-boot-starter-tomcat', version: '2.1.7.RELEASE'
 }

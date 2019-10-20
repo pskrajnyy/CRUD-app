@@ -41,6 +41,7 @@ public class TrelloClientTest {
         when(trelloConfig.getTrelloToken()).thenReturn("test");
         when(trelloConfig.getTrelloUsername()).thenReturn("przemyslawskrajny");
     }
+
     @Test
     public void shouldFetchTrelloBoards() throws URISyntaxException {
         //Given
