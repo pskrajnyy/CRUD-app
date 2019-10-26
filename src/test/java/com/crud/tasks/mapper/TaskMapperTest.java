@@ -28,7 +28,9 @@ public class TaskMapperTest {
         TaskDto taskDto = taskMapper.mapToTaskDto(task);
 
         //Then
-        Assert.assertEquals("TaskDto", taskDto.getClass().getSimpleName());
+        Assert.assertEquals(task.getId(), taskDto.getId());
+        Assert.assertEquals(task.getTitle(), taskDto.getTitle());
+        Assert.assertEquals(task.getContent(), taskDto.getContent());
     }
 
     @Test
@@ -40,7 +42,9 @@ public class TaskMapperTest {
         Task task = taskMapper.mapToTask(taskDto);
 
         //Then
-        Assert.assertEquals("Task", task.getClass().getSimpleName());
+        Assert.assertEquals(taskDto.getId(), task.getId());
+        Assert.assertEquals(taskDto.getTitle(), task.getTitle());
+        Assert.assertEquals(taskDto.getContent(), task.getContent());
     }
 
     @Test
