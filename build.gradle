@@ -39,6 +39,7 @@ dependencies {
 
 	compile ('org.postgresql:postgresql')
 	compile 'mysql:mysql-connector-java'
+	compile ('org.springframework.boot:spring-boot-starter-thymeleaf')
 
 	compile group: 'io.springfox', name: 'springfox-swagger2', version: '2.9.2'
 	compile group: 'io.springfox', name: 'springfox-swagger-ui', version: '2.9.2'
