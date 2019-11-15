@@ -38,7 +38,7 @@ public class TrelloControllerTest {
     @Test
     public void shouldFetchEmptyTrelloBoards() throws Exception {
         // Given
-        final String TRELLO_ENDPOINT = "/v1/trello/getTrelloBoards";
+        final String TRELLO_ENDPOINT = "/v1/trello/boards";
         List<TrelloBoardDto> trelloBoardsDto = new ArrayList<>();
         when(trelloFacade.fetchTrelloBoards()).thenReturn(trelloBoardsDto);
 
@@ -51,7 +51,7 @@ public class TrelloControllerTest {
     @Test
     public void shouldFetchTrelloBoards() throws Exception {
         // Given
-        final String TRELLO_ENDPOINT = "/v1/trello/getTrelloBoards";
+        final String TRELLO_ENDPOINT = "/v1/trello/boards";
         List<TrelloListDto> trelloListsDto = new ArrayList<>();
         trelloListsDto.add(new TrelloListDto("1", "Test list", false));
 
@@ -77,7 +77,7 @@ public class TrelloControllerTest {
     @Test
     public void shouldCreateTrelloCard() throws Exception {
         // Given
-        final String TRELLO_ENDPOINT = "/v1/trello/createTrelloCard";
+        final String TRELLO_ENDPOINT = "/v1/trello/cards";
         TrelloCardDto trelloCardDto = new TrelloCardDto(
                 "Test",
                 "Test description",

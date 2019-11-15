@@ -43,7 +43,7 @@ public class TaskControllerTest {
     @Test
     public void shouldFetchEmptyList() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/getTasks";
+        final String TASK_ENDPOINT = "/v1/tasks";
         List<TaskDto> tasksDto = new ArrayList<>();
         List<Task> tasks = new ArrayList<>();
 
@@ -59,7 +59,7 @@ public class TaskControllerTest {
     @Test
     public void shouldFetchTaskList() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/getTasks";
+        final String TASK_ENDPOINT = "/v1/tasks";
         List<TaskDto> tasksDto = new ArrayList<>();
         tasksDto.add(new TaskDto(1L, "Test title", "Test content"));
 
@@ -82,7 +82,7 @@ public class TaskControllerTest {
     @Test
     public void shouldFetchTaskListVersion2() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/getTasks";
+        final String TASK_ENDPOINT = "/v1/tasks";
         List<TaskDto> tasksDto = new ArrayList<>();
         tasksDto.add(new TaskDto(1L, "Test title", "Test content"));
 
@@ -102,7 +102,7 @@ public class TaskControllerTest {
     @Test
     public void shouldFetchOneTask() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/getTask?taskId=";
+        final String TASK_ENDPOINT = "/v1/tasks/";
         final String TASK_ID = "1";
         TaskDto taskDto = new TaskDto(1L, "Test title", "Test content");
 
@@ -121,7 +121,7 @@ public class TaskControllerTest {
     @Test
     public void shouldDeleteOneTask() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/deleteTask?taskId=";
+        final String TASK_ENDPOINT = "/v1/tasks/";
         final String TASK_ID = "1";
 
         doNothing().when(dbService).deleteTaskById(anyLong());
@@ -136,7 +136,7 @@ public class TaskControllerTest {
     @Test
     public void shouldUpdateTask() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/updateTask";
+        final String TASK_ENDPOINT = "/v1/tasks";
         TaskDto taskDto = new TaskDto(1L, "Test title", "Test content");
 
         when(taskMapper.mapToTask(anyObject())).thenReturn(new Task());
@@ -159,7 +159,7 @@ public class TaskControllerTest {
     @Test
     public void shouldCreateTask() throws Exception {
         // Given
-        final String TASK_ENDPOINT = "/v1/task/createTask";
+        final String TASK_ENDPOINT = "/v1/tasks";
         TaskDto taskDto = new TaskDto(1L, "Test title", "Test content");
 
         when(taskMapper.mapToTask(anyObject())).thenReturn(new Task());
