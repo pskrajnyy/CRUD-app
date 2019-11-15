@@ -28,16 +28,49 @@ public class MailCreatorService {
         functionality.add("Provides connection with Trello Account");
         functionality.add("Application allows sending tasks to Trello");
 
+        List<String> companyDetails = new ArrayList<>();
+        companyDetails.add(adminConfig.getCompanyName());
+        companyDetails.add(adminConfig.getCompanyGoal());
+        companyDetails.add(adminConfig.getCompanyMail());
+        companyDetails.add(adminConfig.getCompanyPhone());
+
         Context context = new Context();
         context.setVariable("message", message);
         context.setVariable("tasks_url", "http://localhost:8888/crud");
         context.setVariable("button", "Visit website");
         context.setVariable("admin_config", adminConfig);
         context.setVariable("goodbye_message", "Best regards");
-        context.setVariable("company_information", "Application has been created on Kodilla course!");
+        context.setVariable("company_information", companyDetails);
         context.setVariable("show_button", true);
         context.setVariable("is_friend", true);
         context.setVariable("application_functionality", functionality);
         return templateEngine.process("mail/created-trello-card-mail", context);
+    }
+
+    public String buildOnceADayEmail(String message) {
+
+        List<String> functionality = new ArrayList<>();
+        functionality.add("You can manage your tasks");
+        functionality.add("Provides connection with Trello Account");
+        functionality.add("Application allows sending tasks to Trello");
+
+        List<String> companyDetails = new ArrayList<>();
+        companyDetails.add(adminConfig.getCompanyName());
+        companyDetails.add(adminConfig.getCompanyGoal());
+        companyDetails.add(adminConfig.getCompanyMail());
+        companyDetails.add(adminConfig.getCompanyPhone());
+
+        Context context = new Context();
+        context.setVariable("message", message);
+        context.setVariable("tasks_url", "http://localhost:8888/crud");
+        context.setVariable("trello_url", "https://trello.com/b/gceqWUVe/kodilla-application");
+        context.setVariable("button", "Visit Tasks Application website");
+        context.setVariable("trello_site", "Go to trello website");
+        context.setVariable("company_details", companyDetails);
+        context.setVariable("show_button", true);
+        context.setVariable("trello_button", true);
+        context.setVariable("admin_config", adminConfig);
+        context.setVariable("application_functionality", functionality);
+        return templateEngine.process("mail/available-tasks", context);
     }
 }
