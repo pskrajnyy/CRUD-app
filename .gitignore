@@ -4,6 +4,7 @@ HELP.md
 out/
 !gradle/wrapper/gradle-wrapper.jar
 kodilla-good-patterns/out
+przskraj.github.io-master
 
 ### STS ###
 .apt_generated
