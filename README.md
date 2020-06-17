@@ -5,4 +5,4 @@ This is a simple RESTful CRUD application implemented in Java which accomplishes
 The main purpose of this project was to play a little bit with [Spring](https://spring.io/) and [Hibernate](https://hibernate.org/) frameworks, learn how to design architecture for simple RESTful web service. Learn how to write REST Controller classes and how to send HTTP requests in Java code. The secondary goal was to learn how to write unit tests for controller and client classes with [JUnit](https://junit.org/junit5/) and [Mockito](https://site.mockito.org/) frameworks. 
 
 # Test it live
-The application has been deployed on [Heroku](https://www.heroku.com/). You can test it by yourself on this [website](http://przemyslawskrajny.pl/projects/crudApp/).
+The application has been deployed on [Heroku](https://www.heroku.com/). You can test it by yourself on this [website](https://pskrajnyy.gitlab.io/crud-app-frontend/).
